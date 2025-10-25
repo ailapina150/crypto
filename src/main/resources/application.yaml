@@ -1,0 +1,44 @@
+server:
+  port: 8089
+spring:
+  application:
+    name: crypto
+
+  datasource:
+    name: db
+    url: jdbc:postgresql://localhost:5435/db
+    username: user
+    password: 12345
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+
+  jackson:
+    time-zone: UTC
+
+logging:
+  level:
+    com.crypto: INFO
+    org.hibernate.SQL: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+crypto:
+  api:
+    url: https://api.coingecko.com/api/v3/simple/price
+    currencies: bitcoin,ethereum
+    vs_currencies: usd
+    update-interval: 30_000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info
